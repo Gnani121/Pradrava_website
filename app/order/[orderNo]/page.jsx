@@ -9,7 +9,7 @@ const STATUS = {
   awaiting_payment: "Waiting for your payment",
   paid: "Payment received — we are setting up your system",
   setting_up: "Setting up your system",
-  ready: "Your system is ready",
+  ready: "Your system is ready — check your email",
   cancelled: "Cancelled",
   failed: "Setting up is taking longer than usual — we are on it",
 };
@@ -39,8 +39,9 @@ export default async function OrderStatusPage({ params, searchParams }) {
           {o.steps.map((s) => <li key={s.key} className={s.done ? "done" : ""}>{s.label}{s.at ? ` · ${new Date(s.at).toLocaleDateString("en-IN")}` : ""}</li>)}
         </ol>
         {o.status === "cancelled" && <p className="estimator-note">Reason: {o.cancel_reason}</p>}
+        {o.status === "ready" && <p className="estimator-note">We have emailed you a link to set your password (it works once, for 7 days). Then sign in at <a href="https://app.pradrava.com">app.pradrava.com</a>. Did not get it? Check spam, or <Link href="/contact">contact us</Link>.</p>}
       </div>
-      {o.payment && (
+      {q.trial ? null : o.payment && (
         <div className="section-block feature-panel">
           <h3>How to pay {money(o.payment.amount)}</h3>
           {o.payment.instructions && <p>{o.payment.instructions}</p>}
@@ -48,6 +49,7 @@ export default async function OrderStatusPage({ params, searchParams }) {
           <p><strong>Payment reference:</strong> {o.payment.reference}</p>
         </div>
       )}
+      {!q.trial && (
       <div className="section-block">
         <div className="price-table-wrap">
           <table className="price-table">
@@ -62,6 +64,7 @@ export default async function OrderStatusPage({ params, searchParams }) {
           </table>
         </div>
       </div>
+      )}
     </div>
   );
 }
