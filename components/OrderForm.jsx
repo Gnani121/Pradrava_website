@@ -9,7 +9,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { approx, inr, priceOf } from "@/data/pricing";
+import { approx, inr, priceOf, offerFor } from "@/data/pricing";
 
 const STATES = [
   ["01", "Jammu and Kashmir"], ["02", "Himachal Pradesh"], ["03", "Punjab"], ["04", "Chandigarh"], ["05", "Uttarakhand"],
@@ -157,7 +157,9 @@ export default function OrderForm({ book, initial = {}, trial = null }) {
           </div>
           <div className="estimator-result">
             <div><span>About, per month before GST</span><strong>{inr(approx(estimate))}</strong>
-              <small>{sel.billing_cycle === "yearly" ? "Billed for 12 months; the discount for paying a year in advance is applied on the next step." : "Billed monthly."}</small></div>
+              <small>{offerFor(book, sel.tier)
+                ? `${sel.billing_cycle === "yearly" ? "Billed for 12 months" : "Billed monthly"}; the ${book.launchOffer.name.toLowerCase()} (${Math.round(book.launchOffer.pct * 100)}% off the first year) is applied on the next step.`
+                : sel.billing_cycle === "yearly" ? "Billed for 12 months; the discount for paying a year in advance is applied on the next step." : "Billed monthly."}</small></div>
           </div>
           {sel.tier === "dedicated" && <p className="estimator-note">A dedicated database is set up for you after payment and is billed a year in advance. There is no free trial on it.</p>}
           <p className="estimator-note">Want to try first? <Link href="/demo">Try the live demo</Link>. Need the one-time licence? <Link href="/contact?interest=pricing-quote">Ask for a quote</Link>.</p>
@@ -170,7 +172,14 @@ export default function OrderForm({ book, initial = {}, trial = null }) {
           <h3 className="estimator-heading">Your company</h3>
           <div className="estimator-inputs">
             <label><span>Registered company name</span><input value={company.name} onChange={(e) => setCompany({ ...company, name: e.target.value })} placeholder="Sri Balaji Industrial Gases Pvt Ltd" /></label>
-            <label><span>GSTIN</span><input value={company.gstin} maxLength={15} onChange={(e) => setCompany({ ...company, gstin: e.target.value.toUpperCase() })} placeholder="29AAGCS1234K1ZD" /></label>
+            <label><span>GSTIN</span><input value={company.gstin} maxLength={15} onChange={(e) => {
+              const g = e.target.value.toUpperCase(); const code = g.slice(0, 2);
+              // The state follows the GSTIN's first two digits, and so does a branch still on the old company state.
+              if (/^\d{2}$/.test(code) && STATES.some(([c]) => c === code) && code !== company.state_code) {
+                setBranches((bs) => bs.map((b) => (b.state_code === company.state_code && !b.gstin ? { ...b, state_code: code } : b)));
+                setCompany({ ...company, gstin: g, state_code: code });
+              } else setCompany({ ...company, gstin: g });
+            }} placeholder="29AAGCS1234K1ZD" /></label>
             <label><span>State</span><StateSelect value={company.state_code} onChange={(v) => setCompany({ ...company, state_code: v })} /></label>
             <label className="wide"><span>Billing address</span><textarea rows={2} value={company.address} onChange={(e) => setCompany({ ...company, address: e.target.value })} placeholder="Plot 14, Peenya Industrial Area Phase 2, Bengaluru 560058" /></label>
           </div>
