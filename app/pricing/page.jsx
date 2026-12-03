@@ -239,7 +239,8 @@ export default async function PricingPage() {
           a written quote.
         </p>
         <div className="hero-actions">
-          <Link href="/demo" className="btn btn-primary">Try a live demo</Link>
+          <Link href="/buy" className="btn btn-primary">Order online</Link>
+          <Link href="/demo" className="btn btn-ghost">Try a live demo</Link>
           <Link href="/contact?interest=pricing-quote" className="btn btn-ghost">Ask for a quote</Link>
         </div>
       </div>

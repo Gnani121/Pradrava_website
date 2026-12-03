@@ -2635,3 +2635,21 @@ textarea.field-input { resize: vertical; min-height: 110px; }
 .savings .estimator-inputs input[type="number"] { width: 100%; }
 .savings-sub { margin: 0.75rem 0 0; font-weight: 700; color: var(--brand); font-size: 0.95rem; }
 .savings-sub span { font-weight: 500; color: var(--muted); }
+
+/* ── Online order (/buy) and order status (/order/[no]) ── */
+.order-form .estimator-inputs { margin-bottom: 1rem; }
+.order-form .estimator-inputs input:not([type]),
+.order-form .estimator-inputs input[type="email"],
+.order-form .estimator-inputs textarea {
+  font: inherit; color: var(--ink); padding: 0.6rem 0.7rem;
+  border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface-2);
+}
+.order-form .estimator-inputs label.wide { grid-column: 1 / -1; }
+.order-steps { display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; list-style: none; padding: 0; margin: 0 0 1.2rem; font-size: 0.9rem; color: var(--muted); }
+.order-steps li.current { color: var(--ink); font-weight: 700; }
+.order-steps li.done { color: var(--ink); }
+.order-steps li.done::before { content: "✓ "; }
+.order-errors { border: 1px solid #f3b4b4; background: #fff4f4; color: #8a1c1c; border-radius: 10px; padding: 0.8rem 1rem; margin-bottom: 1rem; font-size: 0.9rem; }
+.order-errors ul { margin: 0.3rem 0 0 1.1rem; }
+.order-agree { display: flex; gap: 0.5rem; align-items: flex-start; margin: 0.8rem 0; font-size: 0.92rem; }
+.order-bank { white-space: pre-wrap; font: inherit; background: var(--surface-2); border-radius: 10px; padding: 0.8rem 1rem; }
