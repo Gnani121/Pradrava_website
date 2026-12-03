@@ -212,6 +212,7 @@ export default function OrderForm({ book, initial = {}, trial = null }) {
                 {quote.tax_type === "IGST"
                   ? <tr><td>IGST {quote.gst_rate}%</td><td className="num">{money(quote.igst)}</td></tr>
                   : <tr><td>CGST + SGST {quote.gst_rate}%</td><td className="num">{money(quote.cgst + quote.sgst)}</td></tr>}
+                {Number(quote.round_off || 0) !== 0 && <tr><td>Round off</td><td className="num">{money(quote.round_off)}</td></tr>}
                 <tr><td><strong>Total to pay</strong></td><td className="num"><strong>{money(quote.total)}</strong></td></tr>
               </tbody>
             </table>

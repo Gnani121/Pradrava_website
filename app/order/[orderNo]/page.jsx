@@ -59,6 +59,7 @@ export default async function OrderStatusPage({ params, searchParams }) {
               {q.discount && <tr><td>{q.discount.label}</td><td className="num">−{money(q.discount.amount)}</td></tr>}
               <tr><td>Before GST</td><td className="num">{money(q.taxable_amount)}</td></tr>
               <tr><td>GST {q.gst_rate}%</td><td className="num">{money(Number(q.cgst) + Number(q.sgst) + Number(q.igst))}</td></tr>
+              {Number(q.round_off || 0) !== 0 && <tr><td>Round off</td><td className="num">{money(q.round_off)}</td></tr>}
               <tr><td><strong>Total</strong></td><td className="num"><strong>{money(q.total)}</strong></td></tr>
             </tbody>
           </table>
