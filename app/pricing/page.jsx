@@ -240,6 +240,7 @@ export default async function PricingPage() {
         </p>
         <div className="hero-actions">
           <Link href="/buy" className="btn btn-primary">Order online</Link>
+          <Link href="/trial" className="btn btn-ghost">Free 14-day trial</Link>
           <Link href="/demo" className="btn btn-ghost">Try a live demo</Link>
           <Link href="/contact?interest=pricing-quote" className="btn btn-ghost">Ask for a quote</Link>
         </div>

@@ -39,9 +39,10 @@ function StateSelect({ value, onChange }) {
   );
 }
 
-export default function OrderForm({ book, initial = {} }) {
+export default function OrderForm({ book, initial = {}, trial = null }) {
+  // trial = { days, users } turns this into the free-trial form: no choices, one branch, no payment.
   const router = useRouter();
-  const [step, setStep] = useState(1);
+  const [step, setStep] = useState(trial ? 2 : 1);
   const [sel, setSel] = useState({
     tier: initial.tier === "dedicated" ? "dedicated" : "shared",
     bundle_id: book.bundles.some((b) => b.id === initial.bundle) ? initial.bundle : (book.bundles.find((b) => b.popular) || book.bundles[0]).id,
@@ -71,8 +72,9 @@ export default function OrderForm({ book, initial = {} }) {
 
   const setS = (k, v) => setSel((s) => ({ ...s, [k]: v, ...(k === "tier" && v === "dedicated" ? { billing_cycle: "yearly" } : {}) }));
   const order = () => ({
-    tier: sel.tier, bundle_id: sel.bundle_id, band_id: sel.band_id, billing_cycle: sel.billing_cycle,
-    user_count: Math.max(1, Number(sel.user_count) || 1),
+    ...(trial ? { kind: "trial" } : {}),
+    tier: trial ? "shared" : sel.tier, bundle_id: sel.bundle_id, band_id: sel.band_id, billing_cycle: sel.billing_cycle,
+    user_count: trial ? trial.users : Math.max(1, Number(sel.user_count) || 1),
     company: { ...company, gstin: company.gstin.trim().toUpperCase() || null },
     branches: branches.map((b) => ({ ...b, gstin: b.gstin.trim().toUpperCase() || null })),
     contact: { name: contact.name, email: contact.email.trim().toLowerCase(), phone: contact.phone.trim() || null },
@@ -168,16 +170,17 @@ export default function OrderForm({ book, initial = {} }) {
           <h3 className="estimator-heading">Your company</h3>
           <div className="estimator-inputs">
             <label><span>Registered company name</span><input value={company.name} onChange={(e) => setCompany({ ...company, name: e.target.value })} placeholder="Sri Balaji Industrial Gases Pvt Ltd" /></label>
-            <label><span>GSTIN (leave empty if not registered)</span><input value={company.gstin} maxLength={15} onChange={(e) => setCompany({ ...company, gstin: e.target.value.toUpperCase() })} placeholder="29AAGCS1234K1ZD" /></label>
+            <label><span>GSTIN</span><input value={company.gstin} maxLength={15} onChange={(e) => setCompany({ ...company, gstin: e.target.value.toUpperCase() })} placeholder="29AAGCS1234K1ZD" /></label>
             <label><span>State</span><StateSelect value={company.state_code} onChange={(v) => setCompany({ ...company, state_code: v })} /></label>
             <label className="wide"><span>Billing address</span><textarea rows={2} value={company.address} onChange={(e) => setCompany({ ...company, address: e.target.value })} placeholder="Plot 14, Peenya Industrial Area Phase 2, Bengaluru 560058" /></label>
           </div>
-          <h3 className="estimator-heading">Branches ({branches.length})</h3>
+          <p className="estimator-note">Fluids sets your company up from its GSTIN. Not GST-registered? <Link href="/contact?interest=pricing-quote">Contact us</Link>.</p>
+          <h3 className="estimator-heading">{trial ? "Your plant" : `Branches (${branches.length})`}</h3>
           {branches.map((b, i) => (
             <div className="estimator-inputs" key={i}>
               <label><span>Branch {i + 1} name</span><input value={b.name} onChange={(e) => setBranches(branches.map((x, j) => j === i ? { ...x, name: e.target.value } : x))} placeholder={i === 0 ? "Peenya plant" : "Hosur depot"} /></label>
               <label><span>State</span><StateSelect value={b.state_code} onChange={(v) => setBranches(branches.map((x, j) => j === i ? { ...x, state_code: v } : x))} /></label>
-              <label><span>Branch GSTIN (if different)</span><input value={b.gstin} maxLength={15} onChange={(e) => setBranches(branches.map((x, j) => j === i ? { ...x, gstin: e.target.value.toUpperCase() } : x))} /></label>
+              <label><span>Branch GSTIN (only if in another state)</span><input value={b.gstin} maxLength={15} onChange={(e) => setBranches(branches.map((x, j) => j === i ? { ...x, gstin: e.target.value.toUpperCase() } : x))} /></label>
             </div>
           ))}
           <h3 className="estimator-heading">Who we should talk to</h3>
@@ -187,15 +190,18 @@ export default function OrderForm({ book, initial = {} }) {
             <label><span>Phone</span><input value={contact.phone} onChange={(e) => setContact({ ...contact, phone: e.target.value })} placeholder="+91 98450 12345" /></label>
           </div>
           <div className="hero-actions">
-            <button className="btn btn-ghost" onClick={() => setStep(1)}>Back</button>
-            <button className="btn btn-primary" disabled={!companyOk || busy} onClick={priceIt}>{busy ? "Working out the price…" : "Next: check the price"}</button>
+            {!trial && <button className="btn btn-ghost" onClick={() => setStep(1)}>Back</button>}
+            <button className="btn btn-primary" disabled={!companyOk || !company.gstin.trim() || busy} onClick={priceIt}>{busy ? "Checking…" : trial ? "Next: confirm" : "Next: check the price"}</button>
           </div>
         </>
       )}
 
       {step === 3 && quote && (
         <>
-          <h3 className="estimator-heading">Your order</h3>
+          <h3 className="estimator-heading">{trial ? "Your free trial" : "Your order"}</h3>
+          {quote.trial ? (
+            <p className="estimator-note">A {quote.trial_days}-day free trial of Fluids {quote.bundle.name} on our cloud, for one branch and up to {quote.user_count} users. No payment and no card. When it ends your data is kept read-only, and you can order a subscription to carry on with it.</p>
+          ) : (
           <div className="price-table-wrap">
             <table className="price-table">
               <caption>{quote.bundle.name}, {quote.band.name} · {quote.tier === "dedicated" ? "dedicated database" : "our cloud"} · billed {quote.billing_cycle} · {quote.branch_count} branch{quote.branch_count === 1 ? "" : "es"} · {quote.user_count} users</caption>
@@ -210,7 +216,8 @@ export default function OrderForm({ book, initial = {} }) {
               </tbody>
             </table>
           </div>
-          <p className="estimator-note">For {company.name}, {contact.email}. You pay by bank transfer or UPI after placing the order; we set your system up once the payment arrives.</p>
+          )}
+          {!quote.trial && <p className="estimator-note">For {company.name}, {contact.email}. You pay by bank transfer or UPI after placing the order; we set your system up once the payment arrives.</p>}
           <div className="estimator-inputs">
             {!codeSent ? (
               <button className="btn btn-ghost" disabled={busy} onClick={sendCode}>{busy ? "Sending…" : `Send a code to ${contact.email}`}</button>
@@ -220,11 +227,11 @@ export default function OrderForm({ book, initial = {} }) {
           </div>
           <label className="order-agree">
             <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
-            I confirm these details and agree to pay the total shown for this order.
+            {trial ? "I confirm these details and want to start the free trial." : "I confirm these details and agree to pay the total shown for this order."}
           </label>
           <div className="hero-actions">
             <button className="btn btn-ghost" onClick={() => { setStep(2); setQuote(null); setCodeSent(false); setCode(""); }}>Back</button>
-            <button className="btn btn-primary" disabled={!codeSent || code.length !== 6 || !agree || busy} onClick={place}>{busy ? "Placing the order…" : "Place order"}</button>
+            <button className="btn btn-primary" disabled={!codeSent || code.length !== 6 || !agree || busy} onClick={place}>{busy ? (trial ? "Setting up your trial…" : "Placing the order…") : (trial ? "Start free trial" : "Place order")}</button>
           </div>
         </>
       )}
