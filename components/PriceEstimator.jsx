@@ -2,31 +2,24 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import {
-  bands,
-  bundles,
-  tiers,
-  bundlePrice,
-  approx,
-  inr,
-  ADDITIONAL_BRANCH_FACTOR,
-  AMC_STANDARD,
-  PERPETUAL_YEARS,
-  ANNUAL_PREPAY_DISCOUNT,
-  implementationPackages,
-  launchOffer,
-  offerAppliesTo,
-} from "@/data/pricing";
+import { approx, inr, priceOf, offerFor, fallbackBook } from "@/data/pricing";
 
 // The price grid for a chosen size band and way of paying, plus an estimate for
-// a real plant. Everything is computed from data/pricing.js with the workbook's
-// own formula, so the table and the estimate can never disagree.
-export default function PriceEstimator() {
-  const [bandId, setBandId] = useState("S");
+// a real plant. Everything is computed from the price book the page passes in
+// (the console's live version, or the built-in fallback) with the workbook's own
+// formula, so the table and the estimate can never disagree.
+export default function PriceEstimator({ book = fallbackBook }) {
+  const { bands, bundles, tiers, implementationPackages, launchOffer } = book;
+  const { additionalBranchFactor: ADDITIONAL_BRANCH_FACTOR, amcStandard: AMC_STANDARD,
+    perpetualYears: PERPETUAL_YEARS, annualPrepayDiscount: ANNUAL_PREPAY_DISCOUNT } = book.constants;
+  const bundlePrice = (b, band, tierId) => priceOf(book, b, band, tierId);
+  const offerAppliesTo = (tierId) => offerFor(book, tierId);
+
+  const [bandId, setBandId] = useState(bands[0].id);
   const [tierId, setTierId] = useState("shared");
-  const [bundleId, setBundleId] = useState("B5");
+  const [bundleId, setBundleId] = useState((bundles.find((b) => b.popular) || bundles[0]).id);
   const [branches, setBranches] = useState(1);
-  const [users, setUsers] = useState(10);
+  const [users, setUsers] = useState(bands[0].users);
 
   const band = bands.find((b) => b.id === bandId) || bands[0];
   const tier = tiers.find((t) => t.id === tierId) || tiers[0];
@@ -47,7 +40,7 @@ export default function PriceEstimator() {
   // The launch offer replaces the prepay discount (it does not stack), so the
   // first-year figure uses whichever applies — never both.
   const offer = offerAppliesTo(tierId);
-  const offerPct = Math.round(launchOffer.pct * 100);
+  const offerPct = offer ? Math.round(launchOffer.pct * 100) : 0;
 
   return (
     <div className="estimator">
@@ -127,7 +120,7 @@ export default function PriceEstimator() {
             <div>
               <span>One-time licence</span>
               <strong>{inr(approx(recurring))}</strong>
-              <small>{breakdown(nBranches, first, extraUsers)}</small>
+              <small>{breakdown(nBranches, first, extraUsers, ADDITIONAL_BRANCH_FACTOR)}</small>
             </div>
             <div>
               <span>Maintenance (AMC) from year two</span>
@@ -140,7 +133,7 @@ export default function PriceEstimator() {
             <div>
               <span>Per month</span>
               <strong>{inr(approx(recurring))}</strong>
-              <small>{breakdown(nBranches, first, extraUsers)}{hosting ? ` + hosting ${inr(hosting)}` : ""}</small>
+              <small>{breakdown(nBranches, first, extraUsers, ADDITIONAL_BRANCH_FACTOR)}{hosting ? ` + hosting ${inr(hosting)}` : ""}</small>
             </div>
             {offer ? (
               <div className="estimator-offer">
@@ -173,9 +166,9 @@ export default function PriceEstimator() {
   );
 }
 
-function breakdown(nBranches, first, extraUsers) {
+function breakdown(nBranches, first, extraUsers, factor) {
   const parts = [`first branch ${inr(approx(first))}`];
-  if (nBranches > 1) parts.push(`${nBranches - 1} more at 60%`);
+  if (nBranches > 1) parts.push(`${nBranches - 1} more at ${Math.round(factor * 100)}%`);
   if (extraUsers > 0) parts.push(`${extraUsers} extra user${extraUsers === 1 ? "" : "s"}`);
   return parts.join(" + ");
 }
