@@ -30,9 +30,9 @@ export default async function OrderStatusPage({ params, searchParams }) {
   return (
     <div className="container page-stack">
       <div className="product-page-hero fluids-hero">
-        <p className="eyebrow">Order {o.order_no}</p>
+        <p className="eyebrow">{q.trial ? "Free trial" : "Order"} {o.order_no}</p>
         <h1 className="hero-title">{STATUS[o.status] || o.status}</h1>
-        {sp.new && <p className="hero-subtitle">Thank you — your order is placed. We have emailed you a copy and this link.</p>}
+        {sp.new && <p className="hero-subtitle">{q.trial ? "Thank you — your free trial is being set up." : "Thank you — your order is placed."} We have emailed you a copy and this link.</p>}
       </div>
       <div className="section-block">
         <ol className="order-steps">
