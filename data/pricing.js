@@ -180,3 +180,48 @@ export const pricingFaq = [
     a: "No. Fluids makes every invoice GST-correct when it is raised, but returns are filed on your accountant's portal. A fuller returns capability is coming with Pradrava Accounting.",
   },
 ];
+
+// ── The console owns these prices now ───────────────────────────────────────
+// Since 2026-12-03 the live prices come from the Platform Console price book
+// (Fluids API GET /public/catalog/fluids), read by lib/catalog.js. Everything
+// above stays as the FALLBACK the site shows if the console cannot be reached,
+// so the pricing page never breaks. Change prices in the console, not here; if
+// you do edit this file, keep it equal to the console's live version.
+export const fallbackBook = {
+  gstNote,
+  constants: {
+    dedicatedMultiplier: DEDICATED_MULTIPLIER,
+    perpetualYears: PERPETUAL_YEARS,
+    additionalBranchFactor: ADDITIONAL_BRANCH_FACTOR,
+    amcStandard: AMC_STANDARD,
+    amcPremium: AMC_PREMIUM,
+    annualPrepayDiscount: ANNUAL_PREPAY_DISCOUNT,
+  },
+  launchOffer,
+  bands,
+  bundles,
+  tiers,
+  services,
+  implementationPackages,
+  supportPlans,
+  faq: pricingFaq,
+};
+
+/** bundlePrice() against any price book (the console's or the fallback). */
+export function priceOf(book, bundle, band, tierId) {
+  const shared = bundle.base * band.multiplier;
+  if (tierId === "shared") return shared;
+  const dedicated = shared * book.constants.dedicatedMultiplier;
+  if (tierId === "dedicated") return dedicated;
+  return dedicated * 12 * book.constants.perpetualYears;
+}
+
+/** Is the book's offer still open on `now`? No offer = closed. Ends at the close of endsOn in India. */
+export function isOfferOpen(book, now = new Date()) {
+  const o = book.launchOffer;
+  if (!o || !o.endsOn) return false;
+  return now.getTime() <= new Date(`${o.endsOn}T23:59:59+05:30`).getTime();
+}
+
+/** Does the book's offer apply to this way of paying, today? */
+export const offerFor = (book, tierId, now) => isOfferOpen(book, now) && book.launchOffer.tiers.includes(tierId);

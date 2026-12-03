@@ -1,30 +1,20 @@
 import Link from "next/link";
 import PriceEstimator from "@/components/PriceEstimator";
 import SavingsCalculator from "@/components/SavingsCalculator";
-import {
-  bands,
-  bundles,
-  tiers,
-  services,
-  supportPlans,
-  pricingFaq,
-  implementationPackages,
-  bundlePrice,
-  approx,
-  gstNote,
-  inr,
-  launchOffer,
-  offerOpen,
-  offerAppliesTo,
-} from "@/data/pricing";
+import { approx, inr, priceOf, isOfferOpen, offerFor } from "@/data/pricing";
+import { getPricingBook } from "@/lib/catalog";
 
-// Re-render daily so the launch offer disappears on its own after it closes.
-export const revalidate = 86400;
+// Prices come from the Platform Console (lib/catalog.js), re-read every 5 minutes.
+// The same refresh hides the launch offer on its own after it closes.
+export const revalidate = 300;
 
-export const metadata = {
+export async function generateMetadata() {
+  const book = await getPricingBook();
+  const from = inr(approx(priceOf(book, book.bundles[0], book.bands[0], "shared")));
+  return {
   title: "Pricing | Fluids",
   description:
-    "Fluids pricing for industrial gas plants: cloud subscriptions from about ₹10,400 per branch a month, eight bundles, four plant sizes, and three ways to pay — cloud, dedicated database or a one-time licence. Approximate starting prices, GST excluded.",
+    `Fluids pricing for industrial gas plants: cloud subscriptions from about ${from} per branch a month, ${book.bundles.length} bundles, ${book.bands.length} plant sizes, and three ways to pay — cloud, dedicated database or a one-time licence. Approximate starting prices, GST excluded.`,
   keywords: [
     "gas cylinder software price India",
     "gas plant software cost",
@@ -34,31 +24,36 @@ export const metadata = {
     "gas plant software subscription cost",
   ],
   alternates: { canonical: "/pricing" },
-};
+  };
+}
 
-const liveFaq = () => pricingFaq.filter((f) => !f.offer || offerOpen());
-
-const faqSchema = () => ({
+const faqSchema = (liveFaq) => ({
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: liveFaq().map((f) => ({
+  mainEntity: liveFaq.map((f) => ({
     "@type": "Question",
     name: f.q,
     acceptedAnswer: { "@type": "Answer", text: f.a },
   })),
 });
 
-const smallest = bands[0];
 const lakh = (n) => `₹${+(n / 100000).toFixed(1)} lakh`;
 
-export default function PricingPage() {
-  const offer = offerOpen();
-  const offerPct = Math.round(launchOffer.pct * 100);
+export default async function PricingPage() {
+  const book = await getPricingBook();
+  const { bands, bundles, tiers, services, supportPlans, implementationPackages, gstNote, launchOffer } = book;
+  const smallest = bands[0];
+  const bundlePrice = (b, band, tierId) => priceOf(book, b, band, tierId);
+  const offerAppliesTo = (tierId) => offerFor(book, tierId);
+  const offer = isOfferOpen(book);
+  const offerPct = offer ? Math.round(launchOffer.pct * 100) : 0;
+  const prepayPct = Math.round(book.constants.annualPrepayDiscount * 100);
+  const liveFaq = book.faq.filter((f) => !f.offer || offer);
   return (
     <div className="container page-stack">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema()) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(liveFaq)) }}
       />
 
       <div className="product-page-hero fluids-hero reveal">
@@ -82,7 +77,7 @@ export default function PricingPage() {
             <h2>{offerPct}% off your first year on the cloud subscription</h2>
             <p>
               Sign a Fluids cloud subscription by {launchOffer.endsLabel} and the first year costs{" "}
-              {offerPct}% less — any bundle, any size. It replaces the 10% annual-prepayment
+              {offerPct}% less — any bundle, any size. It replaces the {prepayPct}% annual-prepayment
               discount rather than adding to it. Implementation and services are priced as usual.
             </p>
           </div>
@@ -128,13 +123,13 @@ export default function PricingPage() {
       <div className="section-block reveal delay-1">
         <div className="section-head" style={{ marginBottom: "1.2rem" }}>
           <p className="eyebrow">Price list</p>
-          <h2>Eight bundles, four sizes</h2>
+          <h2>{bundles.length} bundles, {bands.length} sizes</h2>
           <p className="lead">
             Each bundle includes everything in the ones before it. Pick your size and way of paying to
             see the price, then work out a figure for your own plant.
           </p>
         </div>
-        <PriceEstimator />
+        <PriceEstimator book={book} />
       </div>
 
       <div id="savings" className="section-block reveal delay-1">
@@ -227,7 +222,7 @@ export default function PricingPage() {
           <h2>Questions about pricing</h2>
         </div>
         <div className="faq-list">
-          {liveFaq().map((item) => (
+          {liveFaq.map((item) => (
             <details key={item.q} className="faq-item">
               <summary>{item.q}</summary>
               <p className="faq-body">{item.a}</p>
