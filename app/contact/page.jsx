@@ -8,14 +8,18 @@ const INTEREST_OPTIONS = [
   { value: "fluids-demo", label: "Fluids guided demo" },
   { value: "pricing-quote", label: "Pricing & a written quote" },
   { value: "launch-offer", label: "Launch offer — 12% off the first year" },
-  { value: "ai-forecast-demo", label: "Analytics & Insight Workspace demo" },
-  { value: "accounting-launch", label: "Accounting launch updates" },
+  { value: "accounts-trial", label: "Accounts free trial" },
+  { value: "accounts", label: "Accounts: questions or a quote" },
   { value: "general-enquiry", label: "General enquiry" },
 ];
 
 export default function ContactPage() {
   const searchParams = useSearchParams();
-  const presetInterest = searchParams.get("interest") || "fluids-demo";
+  // An old or unknown ?interest= in a link falls back to one the form can send.
+  const asked = searchParams.get("interest");
+  const presetInterest = INTEREST_OPTIONS.some((o) => o.value === asked)
+    ? asked
+    : asked?.startsWith("accounting") ? "accounts" : "general-enquiry";
 
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
@@ -65,11 +69,11 @@ export default function ContactPage() {
     <section className="container page-stack">
       <div className="section-head reveal">
         <p className="eyebrow">Contact Us</p>
-        <h1>Let us plan your rollout</h1>
+        <h1>Talk to us</h1>
       </div>
       <p className="lead reveal delay-1">
-        Tell us what you run and where it hurts — a Fluids demo, a written quote, or a
-        walkthrough. Our team will respond with next steps and a tailored plan.
+        Ask about Fluids, Accounts or a price, or just tell us what is slowing you down. We read every
+        message and write back.
       </p>
 
       <div className="contact-main-stack reveal delay-1">
@@ -144,7 +148,7 @@ export default function ContactPage() {
               <textarea
                 value={message}
                 onChange={(event) => setMessage(event.target.value)}
-                placeholder="Tell us about your team size, process gaps, or target timeline."
+                placeholder="Tell us about your business and what you need."
                 className="field-input"
                 rows={4}
               />

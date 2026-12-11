@@ -1,20 +1,17 @@
 import Link from "next/link";
-import { products } from "@/data/products";
-import { standards } from "@/data/fluids";
+import ProductCards from "@/components/ProductCards";
 import { ownerPages } from "@/data/ownerPages";
+import { accountsPage } from "@/data/accountsPage";
 
-const areas = ownerPages.overview.areas.items;
+const inside = [
+  { title: "Inside Fluids", items: ownerPages.overview.areas.items },
+  { title: "Inside Accounts", items: accountsPage.areas.items },
+];
 
 export const metadata = {
   title: "Products",
   description:
-    "Pradrava products: Fluids, a complete operations system for industrial gas plants covering cylinder lifecycle, quality, procurement, production, dispatch and GST-correct invoicing — and Accounting, a companion ledger in development.",
-  keywords: [
-    "industrial gas software products",
-    "gas cylinder ERP",
-    "plant operations platform",
-    "accounting software for gas distribution",
-  ],
+    "Pradrava makes two products: Fluids, which runs industrial gas plants, and Accounts, which keeps the books of any business. Both are live, and they work together.",
   alternates: { canonical: "/products" },
 };
 
@@ -22,77 +19,36 @@ export default function ProductsPage() {
   return (
     <div className="container page-stack">
       <div className="section-head reveal">
-        <p className="eyebrow">Our Products</p>
-        <h1>Two products. One is live and deep.</h1>
+        <h1>Our products</h1>
         <p className="lead" style={{ marginTop: "1rem" }}>
-          We build a small number of things properly rather than a catalogue of things
-          approximately. Fluids runs industrial gas plants today. Accounting is being built on the
-          same foundation and is not yet available — until it is, Fluids hands your documents to
-          whatever accounts package you already use.
+          Fluids runs an industrial gas plant. Accounts keeps the books of any business. Each stands
+          on its own, and they connect if you need both.
         </p>
       </div>
 
-      <div className="card-grid reveal delay-1">
-        {products.map((p) => (
-          <Link key={p.title} href={p.href} className="card service-card product-card-link">
-            <div className="product-card-top">
-              <span className="product-badge">{p.tag}</span>
-              <span className={`product-status-badge${p.status === "Available" ? "" : " neutral"}`}>
-                {p.status}
-              </span>
-            </div>
-            <h3>{p.title}</h3>
-            <p>{p.desc}</p>
-            <span className="inline-cta" style={{ marginTop: "1rem" }}>
-              {p.status === "Available" ? "Explore Fluids" : "See where it stands"}
-            </span>
-          </Link>
-        ))}
-      </div>
+      <div className="reveal"><ProductCards /></div>
 
-      <div className="section-block reveal delay-1">
-        <div className="section-head" style={{ marginBottom: "1.2rem" }}>
-          <p className="eyebrow">Inside Fluids</p>
-          <h2>Seven areas, one connected plant</h2>
-        </div>
-        <div className="pillar-grid">
-          {areas.map((p) => (
-            <article key={p.title} className="home-plant">
-              <h3>{p.title}</h3>
-              <p>{p.desc}</p>
-              <p className="home-plant-gain">{p.gain}</p>
-              <Link href={p.href} className="inline-cta">See how →</Link>
-            </article>
-          ))}
-        </div>
-      </div>
+      {inside.map((s) => (
+        <section key={s.title} className="section-block reveal">
+          <div className="section-head"><h2>{s.title}</h2></div>
+          <div className="home-plants">
+            {s.items.map((p) => (
+              <article key={p.title} className="home-plant">
+                <h3>{p.title}</h3>
+                <p>{p.desc}</p>
+                {p.href && <Link href={p.href} className="inline-cta">See how</Link>}
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
 
-      <div className="section-block reveal delay-2">
-        <div className="section-head" style={{ marginBottom: "1.2rem" }}>
-          <p className="eyebrow">Compliance</p>
-          <h2>Standards the product was built against</h2>
-        </div>
-        <div className="standards-grid">
-          {standards.map((s) => (
-            <div key={s.code} className="standard-chip">
-              <strong>{s.code}</strong>
-              <span>{s.note}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className="momentum-panel reveal delay-2">
-        <p className="eyebrow">Not sure which fits?</p>
-        <h3>Tell us how your plant runs</h3>
-        <p>
-          Whether you fill your own gas, import and distribute, or run several branches under one
-          group — we will tell you honestly which parts of Fluids you need and which you can
-          leave switched off.
-        </p>
+      <div className="momentum-panel reveal">
+        <h3>Not sure which you need?</h3>
+        <p>Tell us how your business runs and we will tell you honestly, including what to leave out.</p>
         <div className="hero-actions">
-          <Link href="/contact?interest=fluids-demo" className="btn btn-primary">Talk to us</Link>
-          <Link href="/demo" className="btn btn-ghost">Try a live demo</Link>
+          <Link href="/contact?interest=general-enquiry&source=products" className="btn btn-primary">Talk to us</Link>
+          <Link href="/trial" className="btn btn-ghost">Start a free trial</Link>
         </div>
       </div>
     </div>

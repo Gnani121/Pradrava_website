@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { demos } from "@/data/demos";
 import DemoCard from "@/components/DemoCard";
 import DemoOtpGate from "@/components/DemoOtpGate";
@@ -6,7 +7,7 @@ import DemoLogoutButton from "@/components/DemoLogoutButton";
 import { cookies } from "next/headers";
 
 export const metadata = {
-  title: "Demo Platform | Interactive Showcase",
+  title: "Fluids Live Demo",
   description: "Two ways into a real, signed-in Fluids environment with worked data: the plant operations walkthrough, and the analytics and insight workspace.",
   keywords: [
     "product demos",
@@ -47,8 +48,11 @@ export default async function DemoPage({ searchParams }) {
   return (
     <section className="container page-stack">
       <div className="section-head reveal">
-        <p className="eyebrow">Interactive Showcase</p>
-        <h1>Demo Platform</h1>
+        <h1>Try the Fluids demo</h1>
+        <p className="lead" style={{ marginTop: "1rem" }}>
+          The real product with sample data in it. Prefer your own company?{" "}
+          <Link href="/trial"><u>Start a free trial</u></Link>.
+        </p>
       </div>
 
       {notice && (

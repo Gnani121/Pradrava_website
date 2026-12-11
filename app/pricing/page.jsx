@@ -57,7 +57,7 @@ export default async function PricingPage() {
       />
 
       <div className="product-page-hero fluids-hero reveal">
-        <p className="eyebrow">Pricing</p>
+        <p className="eyebrow">Fluids pricing</p>
         <h1 className="hero-title">Priced by the size of your plant</h1>
         <p className="hero-subtitle">
           Choose how much of Fluids you need, how big your operation is, and how you want to pay.
@@ -68,6 +68,21 @@ export default async function PricingPage() {
           These are approximate starting prices so you can see whether Fluids fits your budget. Your
           final figure comes in a written quote. {gstNote}
         </p>
+        <div className="hero-actions">
+          <Link href="/trial/fluids" className="btn btn-primary">Try Fluids free</Link>
+        </div>
+      </div>
+
+      <div className="feature-panel reveal">
+        <h3>Looking for Accounts?</h3>
+        <p>
+          We price Accounts by written quote, once we know your branches and users. You can try it
+          free first.
+        </p>
+        <div className="section-cta-row" style={{ marginTop: "1rem" }}>
+          <Link href="/contact?interest=accounts&source=pricing" className="btn btn-ghost">Ask for an Accounts quote</Link>
+          <Link href="/trial/accounts" className="inline-cta">Try Accounts free</Link>
+        </div>
       </div>
 
       {offer && (
@@ -240,7 +255,7 @@ export default async function PricingPage() {
         </p>
         <div className="hero-actions">
           <Link href="/buy" className="btn btn-primary">Order online</Link>
-          <Link href="/trial" className="btn btn-ghost">Free 14-day trial</Link>
+          <Link href="/trial/fluids" className="btn btn-ghost">Free 14-day trial</Link>
           <Link href="/demo" className="btn btn-ghost">Try a live demo</Link>
           <Link href="/contact?interest=pricing-quote" className="btn btn-ghost">Ask for a quote</Link>
         </div>

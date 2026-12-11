@@ -12,7 +12,7 @@ export const services = [
   {
     icon: "🔌",
     title: "Integrations",
-    desc: "Connection to your existing accounts package through the durable sync bridge, mailbox ingestion for enquiries, GSP connection for e-way bills and e-invoicing, and clean APIs for anything else you already run."
+    desc: "Fluids joined to Pradrava Accounts, or to the accounts package you already use, mailbox ingestion for enquiries, GSP connection for e-way bills and e-invoicing, and clean APIs for anything else you already run."
   },
   {
     icon: "📚",

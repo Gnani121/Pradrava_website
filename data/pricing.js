@@ -177,7 +177,7 @@ export const pricingFaq = [
   },
   {
     q: "Does the price include GST filing?",
-    a: "No. Fluids makes every invoice GST-correct when it is raised, but returns are filed on your accountant's portal. A fuller returns capability is coming with Pradrava Accounting.",
+    a: "No. Fluids makes every invoice GST-correct when it is raised. Pradrava Accounts, a separate product, prepares your GST returns from those documents, and you or your accountant file them.",
   },
 ];
 

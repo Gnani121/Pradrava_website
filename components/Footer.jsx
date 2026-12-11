@@ -10,33 +10,27 @@ export default function Footer() {
             Pradrava<span className="dot">.</span>
           </Link>
           <p>
-            Operations software for industrial gas. Cylinder lifecycle, laboratory quality,
-            procurement, production and GST-correct invoicing on one set of live data —
-            multi-branch from the first day.
+            A product company in Bengaluru. We make Fluids for industrial gas plants, and Accounts
+            for the books of any business.
           </p>
         </div>
 
         <div className="footer-col">
-          <h4>Fluids</h4>
-          <Link href="/products/fluids">Overview</Link>
-          <Link href="/products/fluids/cylinder-operations">Cylinder Operations</Link>
-          <Link href="/products/fluids/quality">Quality &amp; Compliance</Link>
-          <Link href="/products/fluids/production">Production &amp; Machines</Link>
-          <Link href="/products/fluids/procurement">Procurement &amp; Inventory</Link>
-          <Link href="/products/fluids/finance">Finance &amp; GST</Link>
-          <Link href="/products/fluids/notifications">Notifications &amp; SLA</Link>
-          <Link href="/products/fluids/platform">Platform &amp; Security</Link>
+          <h4>Products</h4>
+          <Link href="/products/fluids">Fluids</Link>
+          <Link href="/products/accounts">Accounts</Link>
+          <Link href="/pricing">Pricing</Link>
+          <Link href="/trial">Free trial</Link>
+          <Link href="/demo">Fluids demo</Link>
+          <Link href="/sign-in">Sign in</Link>
         </div>
 
         <div className="footer-col">
           <h4>Company</h4>
-          <Link href="/products">All Products</Link>
-          <Link href="/products/accounting">Accounting</Link>
-          <Link href="/pricing">Pricing</Link>
+          <Link href="/about">About</Link>
           <Link href="/services">Services</Link>
-          <Link href="/demo">Live Demos</Link>
-          <Link href="/showcase">Poster Set</Link>
-          <Link href="/contact">Contact Us</Link>
+          <Link href="/showcase">Posters</Link>
+          <Link href="/contact">Contact</Link>
         </div>
 
         <div className="footer-col">
@@ -50,7 +44,7 @@ export default function Footer() {
 
       <div className="container footer-row">
         <p>© {new Date().getFullYear()} Pradrava Private Limited. All rights reserved.</p>
-        <p>Built for plants that cannot stop.</p>
+        <p>Made in Bengaluru.</p>
       </div>
     </footer>
   );

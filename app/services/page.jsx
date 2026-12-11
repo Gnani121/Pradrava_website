@@ -55,7 +55,7 @@ const rollout = [
     title: "Connect",
     desc: "The systems you already run stay in place.",
     items: [
-      "Accounts hand-off configured against your existing package",
+      "Pradrava Accounts connected, or a hand-off to your existing package",
       "GSP connection for e-way bills, and IRN when you go live on e-invoicing",
       "Sales mailbox ingestion if you want enquiries pulled in automatically",
       "Anything else through a documented connection your own systems can use",
@@ -92,9 +92,9 @@ export default function ServicesPage() {
         <p className="eyebrow">Professional Services</p>
         <h1>Software this deep needs someone who knows it</h1>
         <p className="lead" style={{ marginTop: "1rem" }}>
-          Fluids runs a whole plant, and every plant runs a little differently.
-          Handing you a login and a manual would be a poor way to start. We migrate your data,
-          set the configuration to how your plant runs, connect what you already use, train each
+          Fluids runs a whole plant, Accounts carries your books, and every business is a little
+          different. Handing you a login and a manual would be a poor way to start. We migrate your data,
+          set it up the way you work, connect what you already use, train each
           role separately, and stay on a defined SLA afterwards.
         </p>
       </div>
@@ -146,7 +146,7 @@ export default function ServicesPage() {
         </p>
         <div className="hero-actions" style={{ marginTop: "1.5rem" }}>
           <Link href="/contact" className="btn btn-primary">Contact us</Link>
-          <Link href="/products/fluids" className="btn btn-ghost">Explore Fluids</Link>
+          <Link href="/products" className="btn btn-ghost">See our products</Link>
         </div>
       </div>
     </div>
