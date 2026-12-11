@@ -6,6 +6,9 @@ const nextConfig = {
   turbopack: {
     root: __dirname,
   },
+  redirects: async () => [
+    { source: "/products/accounting", destination: "/products/accounts", permanent: true },
+  ],
   headers: async () => [
     {
       source: "/:path*",

@@ -23,7 +23,7 @@ const STATES = [
 
 // Friendlier names for the fields the server reports problems on.
 function fieldLabel(path) {
-  const m = /^branches.(d+).(w+)$/.exec(path);
+  const m = /^branches\.(\d+)\.(\w+)$/.exec(path);
   if (m) return `Branch ${Number(m[1]) + 1} ${{ gstin: "GSTIN", state_code: "state", name: "name" }[m[2]] || m[2]}`;
   return ({ "company.gstin": "Company GSTIN", "company.state_code": "Company state", "company.name": "Company name", "company.address": "Billing address",
     "contact.email": "Work email", "contact.phone": "Phone", "contact.name": "Your name", user_count: "Users", billing_cycle: "Billing", bundle_id: "Bundle" })[path] || path;
@@ -162,7 +162,7 @@ export default function OrderForm({ book, initial = {}, trial = null }) {
                 : sel.billing_cycle === "yearly" ? "Billed for 12 months; the discount for paying a year in advance is applied on the next step." : "Billed monthly."}</small></div>
           </div>
           {sel.tier === "dedicated" && <p className="estimator-note">A dedicated database is set up for you after payment and is billed a year in advance. There is no free trial on it.</p>}
-          <p className="estimator-note">Want to try first? <Link href="/demo">Try the live demo</Link>. Need the one-time licence? <Link href="/contact?interest=pricing-quote">Ask for a quote</Link>.</p>
+          <p className="estimator-note">Want to try first? <Link href="/trial/fluids">Start a free trial</Link>. Need the one-time licence? <Link href="/contact?interest=pricing-quote">Ask for a quote</Link>.</p>
           <div className="hero-actions"><button className="btn btn-primary" onClick={() => setStep(2)}>Next: your company</button></div>
         </>
       )}

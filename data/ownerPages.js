@@ -5,13 +5,13 @@
 //   - no record numbers, no example figures, no module or rule counts, nothing
 //     about tables, triggers, databases, queues or how anything is built;
 //   - a cylinder is "a cylinder", an order is "a sales order";
-//   - GST: the phrase is "GST-correct invoicing". Return filing belongs to the
-//     Accounting product, and e-invoice / e-way bill are not live for customers
+//   - GST: the phrase is "GST-correct invoicing". Preparing returns belongs to
+//     Pradrava Accounts (live since 2026-12), and e-invoice / e-way bill are not live for customers
 //     yet — say so, never sell them as shipped.
 
 export const ownerPages = {
   overview: {
-    eyebrow: "Pradrava product · Live in production",
+    eyebrow: "Fluids by Pradrava",
     title: "Fluids, the operating system for",
     titleAccent: "an industrial gas plant",
     lead: "Sales, cylinders, filling, the lab, dispatch, purchasing and GST-correct invoicing on one set of live data, across every branch. Each desk picks up where the last one left off, and nothing is typed twice.",
@@ -20,6 +20,28 @@ export const ownerPages = {
       { strong: "One", text: "place for sales, plant, lab, dispatch and your accounts" },
       { strong: "All", text: "your branches, each kept separate, the group total in one view" },
     ],
+    questionsTitle: "Six questions that eat your day",
+    questions: [
+      { q: "How many of our cylinders does that customer have?", was: "someone digs through challans and a register, and the number still gets argued.", now: "the answer is on screen, both ways: your cylinders with them, and theirs with you." },
+      { q: "Why hasn't this order gone out yet?", was: "you ring three desks to find where it stopped.", now: "you see the step it is stuck at, who has it, and how long it has been sitting there." },
+      { q: "Was this cylinder tested before it left?", was: "you find out when the customer or an inspector asks.", now: "an out-of-test cylinder cannot be dispatched. It is caught at the gate." },
+      { q: "Did we bill rent on the cylinders out with customers?", was: "someone has to remember, and usually doesn't.", now: "rent starts after the free period and is billed when it is due, every time." },
+      { q: "The customer is asking for the test certificate.", was: "someone types it into a spreadsheet from the lab notebook.", now: "it is printed from the actual test result, ready for their auditor." },
+      { q: "Which branch is actually making money?", was: "you wait for each branch to send its numbers.", now: "every branch is kept separate, and the group total is one view away." },
+    ],
+    reminders: {
+      eyebrow: "It remembers so your team doesn't have to",
+      title: "Dates and dues that used to live in somebody's head",
+      lead: "Fluids watches them, and tells the right person before it becomes a problem.",
+      items: [
+        { title: "Pressure test due", desc: "Every cylinder's next test date, flagged as it comes up." },
+        { title: "Gas certificate expiry", desc: "Mixtures nearing the end of their stated life." },
+        { title: "Rent and holding charges", desc: "Billed on time once the free period is over." },
+        { title: "Unpaid invoices", desc: "Who is running late, and by how much." },
+        { title: "Instrument calibration", desc: "Lab instruments due for re-calibration." },
+        { title: "Cylinders idle at customers", desc: "Bottles that should have come back by now." },
+      ],
+    },
     areas: {
       eyebrow: "What is inside",
       title: "Seven areas, one connected plant",
@@ -45,7 +67,7 @@ export const ownerPages = {
         { title: "Buying", desc: "A request to buy, quotations from suppliers, and a purchase order." },
         { title: "Receiving", desc: "Goods checked on arrival. Anything rejected is recorded against the supplier." },
         { title: "Paying suppliers", desc: "The supplier's bill is checked against what you ordered and what arrived." },
-        { title: "Into your accounts", desc: "Documents go to the accounts package you already use." },
+        { title: "Into your accounts", desc: "Documents go to Pradrava Accounts, or to the accounts package you already use." },
       ],
     },
     stops: {
@@ -61,13 +83,13 @@ export const ownerPages = {
       { q: "Is this a cylinder tracker or a full system?", a: "A full operations system for a gas plant. Sales, purchasing, stock, production, the lab, machines, dispatch and billing all run on the same live data, with cylinders at the heart of it." },
       { q: "How is data kept separate between our branches?", a: "Each branch sees only its own customers, stock, orders and documents. Your head office sees every branch and the group total. A branch can never see, or use, another branch's stock unless it is formally transferred." },
       { q: "We only fill cylinders. Do we have to take everything?", a: "No. You switch on what you do. If you only fill cylinders, the manufacturing side is simply not there. You can add more later without moving your data." },
-      { q: "Does it handle Indian GST properly?", a: "On every document you raise, yes: the right split between CGST and SGST or IGST, HSN codes, and invoice numbers that never skip. An invoice whose tax does not add up will not issue. Filing your returns is done with your accountant or our Accounting product." },
+      { q: "Does it handle Indian GST properly?", a: "On every document you raise, yes: the right split between CGST and SGST or IGST, HSN codes, and invoice numbers that never skip. An invoice whose tax does not add up will not issue. For the returns themselves, Pradrava Accounts prepares them from the same documents, and you or your accountant file them." },
       { q: "Can it stop an unsafe dispatch?", a: "Yes. A cylinder past its pressure test, or gas that failed its quality test, cannot be sent out. A cylinder holding the wrong gas is stopped and held." },
       { q: "Do shop-floor staff need laptops?", a: "No. There is a simple full-screen mode for the shop floor with big buttons and a sound for new tasks, and a phone can be used as a scanner." },
       { q: "Can we get our data out?", a: "Yes. Registers export to spreadsheets, and every document prints with your own letterhead." },
       { q: "Do we have to install anything?", a: "No. It runs in the browser and is hosted in India. There is nothing to install or maintain at your plant." },
     ],
-    cta: { title: "See it on your own workflow", text: "Book a walkthrough and we will run your hardest process: the awkward rental billing, the branch transfer, the certificate your customer keeps rejecting." },
+    cta: { title: "See it on your own workflow", text: "Start a free trial, or open the demo and try your hardest process: the awkward rental billing, the branch transfer, the certificate your customer keeps rejecting." },
   },
 
   cylinders: {
@@ -269,7 +291,7 @@ export const ownerPages = {
       { q: "Who still owes us money?", was: "a phone round to the accounts team.", now: "every unpaid invoice, and how late it is, in one view." },
       { q: "The customer returned part of the order.", was: "a credit note typed from scratch.", now: "credited against the original invoice, never more than was billed." },
       { q: "Did we invoice everything we delivered?", was: "found out at the audit.", now: "deliveries waiting for an invoice are listed." },
-      { q: "Do we have to change our accounts software?", was: "the fear that stops most plants.", now: "no. Documents go to the accounts package you already use." },
+      { q: "Do we have to change our accounts software?", was: "the fear that stops most plants.", now: "no. Documents can go to the package you already use, or to Pradrava Accounts." },
     ],
     areas: {
       eyebrow: "What billing gets",
@@ -280,7 +302,7 @@ export const ownerPages = {
         { title: "Customer payments", desc: "Recorded against invoices; a mistaken one is reversed, never deleted." },
         { title: "Returns and credit notes", desc: "Credited against the original, part or whole." },
         { title: "Credit limits", desc: "An order over the customer's limit can be stopped." },
-        { title: "Your accounts package", desc: "Invoices and notes go to the accounts system you already run." },
+        { title: "Your accounts package", desc: "Invoices and notes go to Pradrava Accounts, or the system you already run." },
       ],
     },
     soon: {
@@ -289,7 +311,7 @@ export const ownerPages = {
       items: [
         { title: "E-invoice (IRN)", desc: "Built, and being connected to the government portal provider." },
         { title: "E-way bill", desc: "Built, and being connected the same way." },
-        { title: "Filing your GST returns", desc: "Done with your accountant, or with our Accounting product." },
+        { title: "Filing your GST returns", desc: "Pradrava Accounts prepares the returns. You or your accountant file them." },
       ],
     },
   },

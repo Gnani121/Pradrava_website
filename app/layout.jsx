@@ -4,11 +4,11 @@ import Footer from "@/components/Footer";
 
 export const metadata = {
   title: {
-    default: "Pradrava | Operations Software for Industrial Gas Plants",
+    default: "Pradrava | Business Software Made in Bengaluru",
     template: "%s | Pradrava",
   },
   description:
-    "Pradrava builds Fluids — cylinder lifecycle, laboratory quality, procurement, production, dispatch and GST-correct invoicing on one set of live data, multi-branch.",
+      "Pradrava is a product company in Bengaluru. We build Fluids for industrial gas plants and Accounts for the books of any business.",
   applicationName: "Pradrava",
   metadataBase: new URL("https://pradrava.com"),
   keywords: [
@@ -27,7 +27,10 @@ export const metadata = {
     "cylinder management software for gas agency",
     "gas distribution software",
     "LIMS for industrial gas",
+    "accounting software India",
+    "GST accounting software",
     "Fluids",
+    "Pradrava Accounts",
     "Pradrava",
   ],
   alternates: {
@@ -47,38 +50,24 @@ export const metadata = {
   icons: {
     icon: "/favicon.svg",
   },
+  // No title or description here: each page is shared under its own.
   openGraph: {
-    title: "Pradrava | Operations Software for Industrial Gas Plants",
-    description: "Pradrava builds Fluids — cylinder lifecycle, laboratory quality, procurement, production, dispatch and GST-correct invoicing on one set of live data, multi-branch.",
-    url: "https://pradrava.com",
     siteName: "Pradrava",
-    images: [
-      {
-        url: "/og-image.svg",
-        width: 1200,
-        height: 630,
-        alt: "Pradrava",
-      },
-    ],
-    locale: "en_US",
+    locale: "en_IN",
     type: "website",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Pradrava | Operations Software for Industrial Gas Plants",
-    description: "Pradrava builds Fluids — cylinder lifecycle, laboratory quality, procurement, production, dispatch and GST-correct invoicing on one set of live data, multi-branch.",
-    images: ["/og-image.svg"],
-  },
+  twitter: { card: "summary_large_image" },
 };
 
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "Pradrava",
+  legalName: "Pradrava Private Limited",
   url: "https://pradrava.com",
   logo: "https://pradrava.com/favicon.svg",
-  description: "Operations software for industrial gas plants",
-  sameAs: [],
+  description: "Pradrava is a product company in Bengaluru. We build Fluids for industrial gas plants and Accounts for the books of any business.",
+  sameAs: ["https://www.linkedin.com/company/pradrava"],
   address: {
     "@type": "PostalAddress",
     streetAddress: "4th Floor, Om Chambers, Indiranagar",
@@ -104,27 +93,6 @@ const websiteSchema = {
   inLanguage: "en",
 };
 
-const softwareSchema = {
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  name: "Fluids",
-  applicationCategory: "BusinessApplication",
-  applicationSubCategory: "ERP for industrial gas plants",
-  operatingSystem: "Web",
-  url: "https://pradrava.com/products/fluids",
-  description:
-    "Fluids runs an industrial gas plant end to end — cylinder tracking, filling, laboratory quality, dispatch and GST-correct billing on one system.",
-  publisher: { "@type": "Organization", name: "Pradrava", url: "https://pradrava.com" },
-  offers: {
-    "@type": "Offer",
-    priceCurrency: "INR",
-    price: "10400",
-    description: "Cloud subscription, per branch per month (approximate starting price, excludes GST).",
-    url: "https://pradrava.com/pricing",
-  },
-  areaServed: "IN",
-};
-
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
@@ -136,10 +104,6 @@ export default function RootLayout({ children }) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }}
         />
         <Navbar />
         <main className="site-main">{children}</main>

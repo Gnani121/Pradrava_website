@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
 const VALID_INTERESTS = new Set([
+  "accounts-trial",
+  "accounts",
   "accounting-launch",
   "fluids-demo",
   "pricing-quote",
@@ -10,7 +12,12 @@ const VALID_INTERESTS = new Set([
   "general-enquiry",
 ]);
 
+// Visitor text goes into an HTML e-mail, so it is escaped first.
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
 const INTEREST_LABELS = {
+  "accounts-trial": "Accounts free trial",
+  "accounts": "Accounts: questions or a quote",
   "accounting-launch": "Accounting launch updates",
   "fluids-demo": "Fluids guided demo",
   "pricing-quote": "Pricing & a written quote",
@@ -98,13 +105,13 @@ export async function POST(request) {
       ].join("\n"),
       html: `
         <h2>New contact form submission</h2>
-        <p><strong>Name:</strong> ${payload.name || "Not provided"}</p>
-        <p><strong>Email:</strong> ${payload.email}</p>
+        <p><strong>Name:</strong> ${esc(payload.name || "Not provided")}</p>
+        <p><strong>Email:</strong> ${esc(payload.email)}</p>
         <p><strong>Interest:</strong> ${payload.interestLabel}</p>
-        <p><strong>Source:</strong> ${payload.source || "contact-page"}</p>
+        <p><strong>Source:</strong> ${esc(payload.source || "contact-page")}</p>
         <p><strong>Submitted At:</strong> ${payload.createdAt}</p>
         <p><strong>Message:</strong></p>
-        <p>${payload.message || "No message provided."}</p>
+        <p style="white-space:pre-wrap">${esc(payload.message || "No message provided.")}</p>
       `,
     });
 

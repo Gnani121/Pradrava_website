@@ -160,6 +160,7 @@ p { margin: 0; }
 
 .brand-mark span.dot {
   color: var(--brand-2);
+  margin-left: -0.6rem;
 }
 
 .nav-links {
@@ -1515,7 +1516,7 @@ textarea.field-input { resize: vertical; min-height: 110px; }
   .footer-top { grid-template-columns: 1fr 1fr; }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 920px) {
   .nav-links {
     position: fixed;
     top: 74px;
@@ -1543,6 +1544,9 @@ textarea.field-input { resize: vertical; min-height: 110px; }
   .nav-toggle { display: inline-flex; }
   .nav-cta-desktop { display: none; }
   .nav-links .nav-cta-mobile { display: inline-flex; justify-content: center; margin-top: 0.7rem; }
+}
+
+@media (max-width: 760px) {
   .hero-stats { grid-template-columns: 1fr; gap: 0.9rem; }
   .footer-top { grid-template-columns: 1fr; gap: 1.6rem; }
   .page-stack { gap: 2.6rem; }
@@ -2653,3 +2657,49 @@ textarea.field-input { resize: vertical; min-height: 110px; }
 .order-errors ul { margin: 0.3rem 0 0 1.1rem; }
 .order-agree { display: flex; gap: 0.5rem; align-items: flex-start; margin: 0.8rem 0; font-size: 0.92rem; }
 .order-bank { white-space: pre-wrap; font: inherit; background: var(--surface-2); border-radius: 10px; padding: 0.8rem 1rem; }
+
+/* ===================================================================
+   COMPANY HOMEPAGE (2026-12-11): the company first, two products after.
+   =================================================================== */
+.nav-link[aria-current="page"] { color: var(--brand); }
+
+.hero-products { display: grid; gap: 1rem; min-width: 0; }
+.hero-product {
+  display: grid; gap: 0.15rem; padding: 1.5rem 1.6rem; border-radius: 20px;
+  background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: background 180ms ease, border-color 180ms ease;
+}
+.hero-product:hover { background: rgba(255, 255, 255, 0.13); border-color: rgba(255, 255, 255, 0.34); }
+.hero-product small { font-size: 0.86rem; color: #7dd3fc; }
+.hero-product.accounts small { color: #fcd34d; }
+.hero-product strong { font-family: "Sora", sans-serif; font-size: 1.8rem; line-height: 1.2; color: #fff; }
+.hero-product span { color: rgba(226, 232, 240, 0.82); }
+.hero-products > p { font-size: 0.92rem; color: rgba(226, 232, 240, 0.78); }
+
+.company-about { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 1.6rem 3.4rem; align-items: start; }
+.company-about-text { display: grid; gap: 1.1rem; font-size: 1.08rem; color: var(--ink-soft); max-width: 62ch; }
+
+.company-products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; }
+.company-product {
+  --product: var(--brand);
+  display: grid; gap: 0.9rem; align-content: start; min-width: 0;
+  padding: clamp(1.5rem, 3vw, 2.3rem); border-radius: var(--radius-lg);
+  background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow);
+}
+.company-product.fluids { --product: #0e7490; }
+.company-product.accounts { --product: #b45309; }
+a.company-product:hover { border-color: var(--product); }
+.company-product h3 { font-size: 2rem; }
+.company-product p { color: var(--muted); }
+.company-product .company-product-tag { color: var(--product); font-weight: 700; font-size: 0.92rem; }
+.company-list { list-style: none; margin: 0 0 0.4rem; padding: 0; display: grid; gap: 0.55rem; }
+.company-list li { display: grid; grid-template-columns: 16px 1fr; gap: 0.55rem; color: var(--ink-soft); }
+.company-list li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--product); margin-top: 0.55rem; }
+
+@media (max-width: 760px) {
+  .company-about, .company-products { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 920px) {
+  .nav-links .nav-link.nav-cta-mobile { justify-content: flex-start; margin-top: 0; }
+}

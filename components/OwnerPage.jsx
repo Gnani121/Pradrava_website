@@ -1,15 +1,21 @@
 import Link from "next/link";
 import FluidsSubNav from "@/components/FluidsSubNav";
 
-// One layout for every Fluids page, so they read like the homepage: a question
+// One layout for every product page, so they read like the homepage: a question
 // the owner recognises, what changes for them, and what the system stops. The
-// copy lives in data/ownerPages.js and says WHAT happens, never HOW — no record
+// copy lives in data/ownerPages.js (Fluids) and data/accountsPage.js, and says WHAT happens, never HOW — no record
 // numbers, no figures, nothing about how the software is built.
-export default function OwnerPage({ page, current }) {
+export default function OwnerPage({
+  page,
+  current,
+  nav,
+  primary = { href: "/trial/fluids", label: "Try Fluids free" },
+  secondary = { href: "/demo", label: "Open the live demo" },
+}) {
   const p = page;
   return (
     <div className="container page-stack">
-      <FluidsSubNav current={current} />
+      {nav ?? <FluidsSubNav current={current} />}
 
       <section className="hero reveal">
         <div className="hero-orb hero-orb-left" aria-hidden="true" />
@@ -21,11 +27,11 @@ export default function OwnerPage({ page, current }) {
           </h1>
           <p className="hero-subtitle">{p.lead}</p>
           <div className="hero-actions">
-            <Link href="/demo" className="btn btn-primary">
-              Book a live demo
+            <Link href={primary.href} className="btn btn-primary">
+              {primary.label}
             </Link>
-            <Link href="/contact?interest=fluids-demo" className="btn btn-ghost">
-              Talk to us
+            <Link href={secondary.href} className="btn btn-ghost">
+              {secondary.label}
             </Link>
           </div>
           {p.highlights && (
@@ -55,7 +61,7 @@ export default function OwnerPage({ page, current }) {
                   <b>Today:</b> {c.was}
                 </p>
                 <p className="home-call-now">
-                  <b>With Fluids:</b> {c.now}
+                  <b>With {p.productName ?? "Fluids"}:</b> {c.now}
                 </p>
               </article>
             ))}
@@ -197,15 +203,15 @@ export default function OwnerPage({ page, current }) {
         <h3>{p.cta?.title ?? "See it on your own workflow"}</h3>
         <p>
           {p.cta?.text ??
-            "Bring us your hardest process. We will show you the screen that does it, live, in the demo."}
+            "Start a free trial on your own company, or open the live demo and try your hardest process."}
         </p>
         <div className="hero-actions">
-          <Link href="/demo" className="btn btn-primary">
-            Book a live demo
-          </Link>
-          <Link href="/contact?interest=fluids-demo" className="btn btn-ghost">
-            Talk to us
-          </Link>
+          <Link href={primary.href} className="btn btn-primary">
+              {primary.label}
+            </Link>
+            <Link href={secondary.href} className="btn btn-ghost">
+              {secondary.label}
+            </Link>
         </div>
       </section>
     </div>

@@ -1,7 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /api/
-Disallow: /_next/
-Disallow: /.next/
-
-Sitemap: https://pradrava.com/sitemap.xml
